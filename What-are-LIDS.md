@@ -1,4 +1,3 @@
-# Lids are Location Ids
 <!-- wp:paragraph -->
 <p>This is a mechanism to store Locations in a calculable textual format , that does not need a server to reference.</p>
 <!-- /wp:paragraph -->
@@ -30,3 +29,35 @@
 <!-- wp:paragraph -->
 <p>Then we decide, which quadrant am I in, but checking if I am above 0 latidute, and left or right of 0 Longitude. </p>
 <!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This will giv us the first lettter... in this case letter <strong>a</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":236,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://www.litterlogger.org/wp-content/uploads/quadrant-1.jpg" alt="" class="wp-image-236"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We do this, for as many times as you want... but now deviding the next level, i.e. just Quadrant a. In this example I see I am top, right, so the next letter is <strong>b</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Repeating this I get tne next letter <strong>d</strong>, as the point is in the lower right quadrant, and again lower right. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":237,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://www.litterlogger.org/wp-content/uploads/quadrantexample_4layers.jpg" alt="" class="wp-image-237"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So the resulting word, at lenght 4, is <strong>abdd</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2><strong>Why is this powerful</strong>?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>This is easily calulated</li><li>No reference to customised proprietry database</li><li>This is aggregable, so you just need to choose your word length in the database to get a grouped number of points. </li><li>This is done by 1 measure, that can be easily index and thus super fast.</li></ol>
+<!-- /wp:list -->
