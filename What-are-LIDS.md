@@ -1,5 +1,9 @@
 <!-- wp:paragraph -->
-<p>This is a mechanism to store Locations in a calculable textual format , that does not need a server to reference.</p>
+<p>Have you ever needed a way of aggrigating map data, or points on a mat using latitude and longitude?  This mechanism solves the problem of having to define a grid matrix database and still lets you aggregate it up.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is a mechanism to store Locations in a calculable textual format , that does not need a pre-defined grid table reference.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -23,11 +27,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Lets Say, my GPS tells me I am where the red dot is, I will devide the world into quadrants using Latitude and Longitude, with a cross section at 0,0. This is always the starting point. The common referent we all know, the Arival point at it were. </p>
+<p>Lets Say, my GPS tells me I am where the red dot is which is 55.01 latitude and -3.02 lonitude, I will devide the world into quadrants, using Latitude and Longitude, with a cross section at 0,0. This is always the starting point. The common referent we all know, the Arival point at it were. </p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Then we decide, which quadrant am I in, but checking if I am above 0 latidute, and left or right of 0 Longitude. </p>
+<p>Then from there we decide, which quadrant am I in, but my points latitude is greator or equal to 0, and my point longitude is less than and equal to 0. if so I am a, else check b, c and d using a similar method. </p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -39,11 +43,15 @@
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->
-<p>We do this, for as many times as you want... but now deviding the next level, i.e. just Quadrant a. In this example I see I am top, right, so the next letter is <strong>b</strong>. </p>
+<p>Next wo go to the next level, and redraw a new imaginary cross section, halving the quadrant each time, now within the quadrant of a, we move the cross section from 0,0 to up and left (lalf the width) which is (45 lat, -90 lng)</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Repeating this I get tne next letter <strong>d</strong>, as the point is in the lower right quadrant, and again lower right. </p>
+<p>We do this, for as many times as you want... but now deviding the width by 2 each time and decide in which direction do move. In this example I see I am top, right, so the next letter is <strong>b</strong>. I then devide the width, and point the pointer. check, devide, move; check, device, move.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Repeating this I get the next letter <strong>d</strong>, as the point is in the lower right quadrant, and again lower right, so d again.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"id":237,"sizeSlug":"large"} -->
@@ -59,5 +67,41 @@
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true} -->
-<ol><li>This is easily calulated</li><li>No reference to customised proprietry database</li><li>This is aggregable, so you just need to choose your word length in the database to get a grouped number of points. </li><li>This is done by 1 measure, that can be easily index and thus super fast.</li></ol>
+<ol><li>This is easily calulated</li><li>No reference to customised proprietry database</li><li>This is aggregable, so you just need to choose your word length in the database to get a grouped number of points. </li><li>This is done by 1 measure, that can be easily index and thus super fast.</li><li>The lenght of the word is up to you,  and thus it can be to the 50th letter (or more) , which would be a quadrant width of  roughly 35.5342422154  nanomenter, at the equator. On a 2x2 grid, 30 letters is more than engough, on a 6x6 grid, 6 letters is about right. However you can decide how big your qudrants will be. </li></ol>
 <!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2><strong>Limitation</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Guesssing relative points in a neighbouring cell, in another quadrant(i.e. outside your path) is not possible at all times: </strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The deviding mechansim (which allows for grouping), for example near the 0,0 markers, allows neighbouring markesr to have completely different words, </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Soltion</strong> 1: ofourse you can calulate easily what the neighbor cells are at the level you want, quickly and easily.  Which means you still dont have to go back to a paid database or service.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":238,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://www.litterlogger.org/wp-content/uploads/quadrantexample_4layersCompare.png" alt="Word Compare" class="wp-image-238"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Starting witht the first letter a  or b, creates a significantly different word. it could mean that cells, at equator, or greenwich meridian line could be relativly close or meters apart  but have completely different words. i.e. two points such as  (0.1 lat ,0.1 lng ) and (0.1 lat, -0.1 lng) could be adddd... and bcccc,...  so althought they are physically close to each other, the could be "worlds" apart in word terms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Future Devleopment</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Please go to github, to find out more about what more you can do with LIDS and help us make an open source mechanism to calculate every address anywhere.</p>
+<!-- /wp:paragraph -->
